@@ -1,42 +1,43 @@
 /* ── YEAR ── */
-document.getElementById('year').textContent = new Date().getFullYear();
+const yearEl = document.getElementById('year');
+if (yearEl) yearEl.textContent = new Date().getFullYear();
 
 /* ── HAMBURGER ── */
 function toggleMenu() {
   document.getElementById('navLinks').classList.toggle('open');
 }
 function closeMenu() {
-  document.getElementById('navLinks').classList.remove('open');
+  const nl = document.getElementById('navLinks');
+  if (nl) nl.classList.remove('open');
 }
 
-/* ── CAROUSEL STATE ── */
+/* ── CAROUSEL STATE (Projects page only) ── */
 const carousels = {
   web: { index: 0, track: null, dots: null, total: 0 },
   gfx: { index: 0, track: null, dots: null, total: 0, perView: 3 }
 };
 
 function initCarousels() {
-  /* Web carousel — 1 card at a time */
   const wt = document.getElementById('webTrack');
+  const gt = document.getElementById('gfxTrack');
+  if (!wt || !gt) return; // not on the Projects page
+
+  /* Web carousel — 1 card at a time */
   const wCards = wt.querySelectorAll('.project-card-web');
   carousels.web.track = wt;
   carousels.web.total = wCards.length;
   carousels.web.dots = document.getElementById('webDots');
   buildDots('web');
 
-  /* GFX carousel — Seamless Loop Setup */
-  const gt = document.getElementById('gfxTrack');
-  // Clean up any existing clones if this function runs twice
+  /* GFX carousel — seamless loop setup */
   gt.querySelectorAll('.clone').forEach(el => el.remove());
-
   const gCards = gt.querySelectorAll('.project-card-gfx:not(.clone)');
   carousels.gfx.track = gt;
-  carousels.gfx.total = gCards.length; // The original 17 cards
+  carousels.gfx.total = gCards.length;
 
-  // Clone the first 3 items and append them to the end for the visual loop
-  for(let i = 0; i < 3; i++) {
-    if(gCards[i]) {
-      let clone = gCards[i].cloneNode(true);
+  for (let i = 0; i < 3; i++) {
+    if (gCards[i]) {
+      const clone = gCards[i].cloneNode(true);
       clone.classList.add('clone');
       gt.appendChild(clone);
     }
@@ -52,14 +53,10 @@ function initCarousels() {
 function buildDots(id) {
   const c = carousels[id];
   c.dots.innerHTML = '';
-  // Create exactly 1 dot per original item
   for (let i = 0; i < c.total; i++) {
     const d = document.createElement('button');
     d.className = 'carousel-dot' + (i === 0 ? ' active' : '');
-    d.onclick = () => { 
-      c.index = i; 
-      renderCarousel(id); 
-    };
+    d.onclick = () => { c.index = i; renderCarousel(id); };
     c.dots.appendChild(d);
   }
 }
@@ -72,19 +69,17 @@ function getGfxPerView() {
 
 function renderCarousel(id) {
   const c = carousels[id];
-  if (!c.track) return;
+  if (!c || !c.track) return;
 
   if (id === 'web') {
     const cards = c.track.querySelectorAll('.project-card-web');
     if (!cards.length) return;
 
-    // Reset any previous inline widths so CSS handles sizing
     cards.forEach(card => {
       card.style.width = '';
       card.style.minWidth = '';
     });
 
-    // 1 card width + 24px gap
     const cardWidth = cards[0].offsetWidth;
     const gap = 24;
     const offset = c.index * (cardWidth + gap);
@@ -97,7 +92,6 @@ function renderCarousel(id) {
     });
 
   } else {
-    // GFX Carousel
     const perView = getGfxPerView();
     const cards = c.track.querySelectorAll('.project-card-gfx');
     const viewportWidth = c.track.parentElement.getBoundingClientRect().width;
@@ -115,7 +109,7 @@ function renderCarousel(id) {
       c.track.style.transition = 'none';
       c.index = c.total;
       c.track.style.transform = `translateX(-${c.index * moveAmount}px)`;
-      c.track.offsetHeight; // Force reflow
+      c.track.offsetHeight; // force reflow
       c.index = c.total - 1;
     }
 
@@ -143,11 +137,9 @@ function renderCarousel(id) {
 function moveCarousel(id, dir) {
   const c = carousels[id];
   if (id === 'web') {
-     // Web wraps around mathematically
-     c.index = (c.index + dir + c.total) % c.total;
+    c.index = (c.index + dir + c.total) % c.total;
   } else {
-     // GFX simply moves forward/backward; renderCarousel handles the boundaries
-     c.index += dir; 
+    c.index += dir;
   }
   renderCarousel(id);
 }
@@ -159,24 +151,16 @@ function switchCategory(cat, btn) {
   document.getElementById('panel-' + cat).classList.add('active');
   btn.classList.add('active');
   renderCarousel(cat);
-  
-  // CRITICAL FIX: Restart the timer cleanly whenever you switch tabs
   startAutoPlay();
 }
 
-/* ── MULTI-IMAGE & SINGLE-IMAGE LIGHTBOX LOGIC ── */
+/* ── LIGHTBOX (Projects page only) ── */
 function openProjectGallery(imageArray) {
   const gallery = document.getElementById('lightbox-gallery');
-  gallery.innerHTML = ''; // Clear out the previous project's images
+  gallery.innerHTML = '';
 
-  // Force a 1-column layout for single images, otherwise use the 2-column grid
-  if (imageArray.length === 1) {
-    gallery.style.gridTemplateColumns = '1fr';
-  } else {
-    gallery.style.gridTemplateColumns = ''; 
-  }
+  gallery.style.gridTemplateColumns = imageArray.length === 1 ? '1fr' : '';
 
-  // Loop through the provided array and create an img tag for each
   imageArray.forEach(src => {
     const img = document.createElement('img');
     img.src = src;
@@ -186,61 +170,63 @@ function openProjectGallery(imageArray) {
   document.getElementById('lightbox').classList.add('open');
 }
 
-// Prevent the lightbox from closing if the user clicks inside the content box
-document.getElementById('lightbox-content').addEventListener('click', function(e) {
-  e.stopPropagation();
+function closeLightbox(event) {
+  if (event.target.id === 'lightbox') {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+}
+
+const lightboxContent = document.getElementById('lightbox-content');
+if (lightboxContent) {
+  lightboxContent.addEventListener('click', e => e.stopPropagation());
+}
+
+/* Close the lightbox with the Escape key */
+document.addEventListener('keydown', e => {
+  const lb = document.getElementById('lightbox');
+  if (e.key === 'Escape' && lb) lb.classList.remove('open');
 });
 
-/* ── AUTO CAROUSEL LOGIC ── */
+/* ── AUTO CAROUSEL (Projects page only) ── */
 let autoPlayTimer;
 
 function startAutoPlay() {
-  // CRITICAL FIX: Clear any existing timer before starting a new one to prevent glitching
-  clearInterval(autoPlayTimer); 
-  
+  clearInterval(autoPlayTimer);
+  const webPanel = document.getElementById('panel-web');
+  const gfxPanel = document.getElementById('panel-gfx');
+  if (!webPanel || !gfxPanel) return;
+
   autoPlayTimer = setInterval(() => {
-    // Check which category panel is currently active and move that specific carousel
-    if (document.getElementById('panel-web').classList.contains('active')) {
+    if (webPanel.classList.contains('active')) {
       moveCarousel('web', 1);
-    } else if (document.getElementById('panel-gfx').classList.contains('active')) {
+    } else if (gfxPanel.classList.contains('active')) {
       moveCarousel('gfx', 1);
     }
-  }, 3500); // Moves every 3.5 seconds
+  }, 3500);
 }
 
 function stopAutoPlay() {
   clearInterval(autoPlayTimer);
 }
 
-// Function to close the lightbox when clicking the background
-function closeLightbox(event) {
-  // We check the ID so it only closes if you click the dark background, 
-  // NOT if you click the images inside the content box
-  if (event.target.id === 'lightbox') {
-    document.getElementById('lightbox').classList.remove('open');
-  }
-}
-
-// Force the carousels to recalculate their exact widths if the screen size changes
 window.addEventListener('resize', () => {
   renderCarousel('web');
   renderCarousel('gfx');
 });
 
-/* ── FADE-UP ON SCROLL ── */
+/* ── FADE-UP ON LOAD / SCROLL ── */
 const observer = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
 }, { threshold: 0.12 });
 document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
 
-// Attach hover listeners to ALL carousels to pause them when hovered
+/* Pause autoplay while hovering a carousel */
 document.querySelectorAll('.carousel-wrap').forEach(wrap => {
   wrap.addEventListener('mouseenter', stopAutoPlay);
   wrap.addEventListener('mouseleave', startAutoPlay);
 });
 
-// Update your existing window load event to start the timer
 window.addEventListener('load', () => {
   initCarousels();
-  startAutoPlay(); 
+  startAutoPlay();
 });

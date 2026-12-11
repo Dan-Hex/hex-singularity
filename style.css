@@ -872,3 +872,27 @@ footer strong { color: var(--white); }
     max-width: 280px;
   }
 }
+
+/* ─────────────── MULTI-PAGE LAYOUT ─────────────── */
+/* Keep the footer at the bottom on short pages */
+body { display: flex; flex-direction: column; min-height: 100vh; }
+footer { margin-top: auto; }
+
+/* Logo is now a link back to Home */
+.nav-logo { text-decoration: none; }
+
+/* Current page indicator in the nav */
+.nav-links a.active { color: var(--green-deep); }
+.nav-links a.active::after { width: 100%; }
+
+/* About / Projects / Contact each fill one screen below the fixed nav */
+.page {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding-top: 64px;
+}
+.page .section-inner { width: 100%; }
+
+/* Demo reel sits directly under the Home hero */
+#demo-reel { background: var(--white); border-bottom: none; }
