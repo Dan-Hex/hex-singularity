@@ -896,3 +896,29 @@ footer { margin-top: auto; }
 
 /* Demo reel sits directly under the Home hero */
 #demo-reel { background: var(--white); border-bottom: none; }
+
+/* ─────────────── GRAPHIC DESIGN DETAIL (lightbox) ─────────────── */
+.lightbox-gallery.gfx-view {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.lightbox-gallery.gfx-view > img {
+  max-height: 60vh;
+  object-fit: contain;
+  background: var(--green-faint);
+}
+.gfx-info { display: flex; flex-direction: column; gap: 0.6rem; }
+.gfx-info-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem; font-weight: 700; color: var(--ink); line-height: 1.25;
+}
+.gfx-info-desc { font-size: 0.95rem; color: var(--ink-muted); line-height: 1.65; }
+.gfx-info-label {
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--green-soft); margin-top: 0.4rem;
+}
+
+/* Visible keyboard focus on graphic cards */
+.project-card-gfx:focus-visible { outline: 3px solid var(--green-soft); outline-offset: 3px; }
+.project-card-gfx:focus-visible .gfx-overlay { opacity: 1; }

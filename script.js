@@ -158,6 +158,7 @@ function switchCategory(cat, btn) {
 function openProjectGallery(imageArray) {
   const gallery = document.getElementById('lightbox-gallery');
   gallery.innerHTML = '';
+  gallery.classList.remove('gfx-view');
 
   gallery.style.gridTemplateColumns = imageArray.length === 1 ? '1fr' : '';
 
@@ -166,6 +167,48 @@ function openProjectGallery(imageArray) {
     img.src = src;
     gallery.appendChild(img);
   });
+
+  document.getElementById('lightbox').classList.add('open');
+}
+
+/* Graphic design: image + title, short description and software used.
+   The details come from the data-* attributes on each .project-card-gfx in projects.html */
+function openGraphicProject(card) {
+  const gallery = document.getElementById('lightbox-gallery');
+  gallery.innerHTML = '';
+  gallery.classList.add('gfx-view');
+  gallery.style.gridTemplateColumns = '';
+
+  const img = document.createElement('img');
+  img.src = card.dataset.img;
+  img.alt = card.dataset.title;
+
+  const info = document.createElement('div');
+  info.className = 'gfx-info';
+
+  const title = document.createElement('h3');
+  title.className = 'gfx-info-title';
+  title.textContent = card.dataset.title;
+
+  const desc = document.createElement('p');
+  desc.className = 'gfx-info-desc';
+  desc.textContent = card.dataset.desc;
+
+  const label = document.createElement('p');
+  label.className = 'gfx-info-label';
+  label.textContent = 'Software used';
+
+  const tools = document.createElement('div');
+  tools.className = 'project-tech';
+  (card.dataset.software || '').split(',').map(t => t.trim()).filter(Boolean).forEach(t => {
+    const b = document.createElement('span');
+    b.className = 'tech-badge';
+    b.textContent = t;
+    tools.appendChild(b);
+  });
+
+  info.append(title, desc, label, tools);
+  gallery.append(img, info);
 
   document.getElementById('lightbox').classList.add('open');
 }
@@ -180,6 +223,15 @@ const lightboxContent = document.getElementById('lightbox-content');
 if (lightboxContent) {
   lightboxContent.addEventListener('click', e => e.stopPropagation());
 }
+
+/* Open a focused graphic card with Enter or Space */
+document.addEventListener('keydown', e => {
+  const card = e.target.closest && e.target.closest('.project-card-gfx');
+  if (card && (e.key === 'Enter' || e.key === ' ')) {
+    e.preventDefault();
+    openGraphicProject(card);
+  }
+});
 
 /* Close the lightbox with the Escape key */
 document.addEventListener('keydown', e => {
