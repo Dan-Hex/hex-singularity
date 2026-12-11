@@ -245,7 +245,7 @@ section { position: relative; z-index: 1; }
   font-size: 1.05rem; color: var(--ink-soft);
   line-height: 1.8;
 }
-.about-bio p { margin-bottom: 1rem; text-align: justify; }
+.about-bio p { margin-bottom: 1rem; text-align: left; }
 
 .about-skills {
   display: flex; flex-direction: column; gap: 1.5rem;
