@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects | Dan John Cleofe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="img/Web-Logo_Ver-2.png">
+</head>
+<body>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <div class="lightbox-content" id="lightbox-content">
+    <button class="lightbox-close" onclick="document.getElementById('lightbox').classList.remove('open')">✕</button>
+    <div id="lightbox-gallery" class="lightbox-gallery"></div>
+  </div>
+</div>
+
+<nav>
+  <a href="index.html" class="nav-logo">Dan<span>.</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="projects.html" class="active" aria-current="page">Projects</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<section id="projects" class="page">
+  <div class="section-inner">
+    <p class="section-label fade-up">What I've built</p>
+    <h2 class="section-title fade-up">My <span>Projects</span></h2>
+    <div class="divider fade-up"></div>
+
+    <div class="project-filter fade-up">
+      <button class="filter-btn active" onclick="switchCategory('web', this)">🖥️ Programming Projects</button>
+      <button class="filter-btn" onclick="switchCategory('gfx', this)">🎨 Graphic Design</button>
+    </div>
+
+    <div id="panel-web" class="category-panel active fade-up">
+      <div class="carousel-wrap">
+        <div class="carousel-viewport">
+          <div class="carousel-track" id="webTrack">
+
+            <div class="project-card-web" style="cursor: pointer;" onclick="openProjectGallery([
+              'img/OOP_1.png',
+              'img/OOP_2.png',
+              'img/OOP_3.png',
+              'img/OOP_4.png',
+              'img/OOP_5.png',
+              'img/OOP_6.png',
+              'img/OOP_7.png',
+              'img/OOP_8.png',
+              'img/OOP_9.png',
+              'img/OOP_10.png'
+              ])">
+              <div class="project-img-wrap">
+                <img src="img/OOP_1.png" alt="OOP Final Project Preview">
+              </div>
+              <div class="project-info">
+                <p class="project-tag">Object-Oriented Programming</p>
+                <h3 class="project-title">OOP Final Project</h3>
+                <p class="project-desc">
+                  My final project for Object-Oriented Programming class, built using C# and Winforms.
+                   This project is a student hub windows application that allows students to view
+                    their compilation of OOP projects, such as a Simple Calculator, Student Form, Student GWA, and more.
+                </p>
+                <div class="project-tech">
+                  <span class="tech-badge">C#</span>
+                  <span class="tech-badge">Winforms</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-card-web" style="cursor: pointer;" onclick="openProjectGallery([
+              'img/Nel_2.jpg',
+              'img/Nel_3.jpg',
+              'img/Nel_4.jpg',
+              'img/Nel_5.jpg',
+              'img/Nel_6.jpg',
+              'img/Nel_7.jpg'
+              ])">
+              <div class="project-img-wrap">
+                <img src="img/Nel_1.jpg" alt="Nelticity Perfume Website Preview">
+              </div>
+              <div class="project-info">
+                <p class="project-tag">Web Systems and Technology</p>
+                <h3 class="project-title">Nelticity Perfume</h3>
+                <p class="project-desc">
+                  My final project for Web Systems and Technology class, built using HTML, CSS, and JavaScript.
+                   This project is a responsive e-commerce website for Nelticity, a local Perfume brand. It features a 
+                   product catalog to showcase the products and the story behind the brand.
+                </p>
+                <div class="project-tech">
+                  <span class="tech-badge">HTML</span>
+                  <span class="tech-badge">CSS</span>
+                  <span class="tech-badge">JavaScript</span>
+                  <span class="tech-badge">PHP</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-card-web" style="cursor: pointer;" onclick="openProjectGallery([
+              'img/Attend_1.png',
+              'img/Attend_2.png',
+              'img/Attend_3.png',
+              'img/Attend_4.png',
+              'img/Attend_5.png',
+              'img/Attend_6.jpg'
+              ])">
+              <div class="project-img-wrap">
+                <img src="img/Attend_1.png" alt="Attendify Website Preview">
+              </div>
+              <div class="project-info">
+                <p class="project-tag">Software Development</p>
+                <h3 class="project-title">Attendify</h3>
+                <p class="project-desc">
+                  Our project in Software Development, built using HTML, CSS, and JavaScript.
+                   Attendify is a fully digitalized attendance tracking system across the campus, it allows the designated
+                   checkers to easily monitor and verify each professor's attendances.
+                </p>
+                <div class="project-tech">
+                  <span class="tech-badge">HTML</span>
+                  <span class="tech-badge">CSS</span>
+                  <span class="tech-badge">JavaScript</span>
+                  <span class="tech-badge">JSON</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-card-web" style="cursor: pointer;" onclick="openProjectGallery([
+              'img/TailTown_1.png',
+              'img/TailTown_2.png',
+              'img/TailTown_3.png',
+              'img/TailTown_4.png',
+              'img/TailTown_5.png',
+              'img/TailTown_6.png',
+              'img/TailTown_7.png'
+              ])">
+              <div class="project-img-wrap">
+                <img src="img/App_icon.png" alt="TailTown Mobile App Preview">
+              </div>
+              <div class="project-info">
+                <p class="project-tag">Capstone Research Project</p>
+                <h3 class="project-title">TailTown</h3>
+                <p class="project-desc">
+                  My Capstone Project for Capstone 1 and 2, built using Google's Fluter and Dart along with Firebase.
+                   TailTown is a mobile application tailored for pet owners, providing a comprehensive platform to 
+                   locate all Vet Clinics in Valenzuela City up to looking for nearby Vet Clinics using the Smart AI system.
+                </p>
+                <div class="project-tech">
+                  <span class="tech-badge">Flutter</span>
+                  <span class="tech-badge">Dart</span>
+                  <span class="tech-badge">Firebase</span>
+                  <span class="tech-badge">JSON</span>
+                  <span class="tech-badge">HTML</span>
+                  <span class="tech-badge">CSS</span>
+                  <span class="tech-badge">JavaScript</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <div class="carousel-controls">
+          <button class="carousel-btn" onclick="moveCarousel('web', -1)">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="carousel-dots" id="webDots"></div>
+          <button class="carousel-btn" onclick="moveCarousel('web', 1)">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="panel-gfx" class="category-panel fade-up">
+      <div class="carousel-wrap">
+        <div class="carousel-viewport">
+          <div class="carousel-track" id="gfxTrack">
+
+            <div class="project-card-gfx" onclick="openProjectGallery(['img/Cover_Page.png'])">
+              <img src="img/Cover_Page.png" alt="Oceans and Engines Book Cover">
+              <div class="gfx-overlay"><span>View Full Size ↗</span></div>
+            </div>
+
+            <div class="project-card-gfx" onclick="openProjectGallery(['img/Oceans_and_Engines.png'])">
+              <img src="img/Oceans_and_Engines.png" alt="Oceans and Engines Book Cover">
+              <div class="gfx-overlay"><span>View Full Size ↗</span></div>
+            </div>
+
+            <div class="project-card-gfx" onclick="openProjectGallery(['img/Squid_Game.png'])">
+              <img src="img/Squid_Game.png" alt="Squid Game Poster">
+              <div class="gfx-overlay"><span>View Full Size ↗</span></div>
+            </div>
+
+            <div class="project-card-gfx" onclick="openProjectGallery(['img/Green_Gang.png'])">
+              <img src="img/Green_Gang.png" alt="Green Gang Brushes">
+              <div class="gfx-overlay"><span>View Full Size ↗</span></div>
+            </div>
+
+            <div class="project-card-gfx" onclick="openProjectGallery(['img/Tokyo.png'])">
+              <img src="img/Tokyo.png" alt="Tokyo Cityscape">
+              <div class="gfx-overlay"><span>View Full Size ↗</span></div>
+            </div>
+
+            <div class="project-card-gfx" onclick="openProjectGallery(['img/Void_Cat.png'])">
+              <img src="img/Void_Cat.png" alt="Void Cat">
+              <div class="gfx-overlay"><span>View Full Size ↗</span></div>
+            </div>
+
+            <div class="project-card-gfx" onclick="openProjectGallery(['img/Coffee_Minimal.png'])">
+              <img src="img/Coffee_Minimal.png" alt="Coffee Minimal">
+              <div class="gfx-overlay"><span>View Full Size ↗</span></div>
+            </div>
+
+            <div class="project-card-gfx" onclick="openProjectGallery(['img/Game_Map.png'])">
+              <img src="img/Game_Map.png" alt="Tabletop Game Map">
+              <div class="gfx-overlay"><span>View Full Size ↗</span></div>
+            </div>
+
+            <div class="project-card-gfx" onclick="openProjectGallery(['img/Big_Siomai.png'])">
+              <img src="img/Big_Siomai.png" alt="Big Siomai">
+              <div class="gfx-overlay"><span>View Full Size ↗</span></div>
+            </div>
+
+            <div class="project-card-gfx" onclick="openProjectGallery(['img/Pham_Hanni.png'])">
+              <img src="img/Pham_Hanni.png" alt="Pham Hanni">
+              <div class="gfx-overlay"><span>View Full Size ↗</span></div>
+            </div>
+
+            <div class="project-card-gfx" onclick="openProjectGallery(['img/Odoriko.png'])">
+              <img src="img/Odoriko.png" alt="Vaundy Odoriko">
+              <div class="gfx-overlay"><span>View Full Size ↗</span></div>
+            </div>
+
+            <div class="project-card-gfx" onclick="openProjectGallery(['img/Vivarium_Ado.png'])">
+              <img src="img/Vivarium_Ado.png" alt="Vivarium Ado">
+              <div class="gfx-overlay"><span>View Full Size ↗</span></div>
+            </div>
+
+            <div class="project-card-gfx" onclick="openProjectGallery(['img/Banner.png'])">
+              <img src="img/Banner.png" alt="Game Banner">
+              <div class="gfx-overlay"><span>View Full Size ↗</span></div>
+            </div>
+
+            <div class="project-card-gfx" onclick="openProjectGallery(['img/Man_Inside.png'])">
+              <img src="img/Man_Inside.png" alt="Man inside the Manunggul Jar">
+              <div class="gfx-overlay"><span>View Full Size ↗</span></div>
+            </div>
+
+            <div class="project-card-gfx" onclick="openProjectGallery(['img/Rizal.png'])">
+              <img src="img/Rizal.png" alt="José Rizal Timeline">
+              <div class="gfx-overlay"><span>View Full Size ↗</span></div>
+            </div>
+
+            <div class="project-card-gfx" onclick="openProjectGallery(['img/App_icon.png'])">
+              <img src="img/App_icon.png" alt="App Icon">
+              <div class="gfx-overlay"><span>View Full Size ↗</span></div>
+            </div>
+
+          </div>
+        </div>
+        <div class="carousel-controls">
+          <button class="carousel-btn" onclick="moveCarousel('gfx', -1)">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="carousel-dots" id="gfxDots"></div>
+          <button class="carousel-btn" onclick="moveCarousel('gfx', 1)">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  &copy; <span id="year"></span> <strong>Dan John Cleofe</strong>. All Rights Reserved.
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
